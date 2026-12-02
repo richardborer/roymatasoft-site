@@ -118,6 +118,7 @@
   :root[data-theme="dark"] .theme .lune{display:block} :root[data-theme="dark"] .theme .soleil{display:none}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme .lune{display:block} :root:not([data-theme="light"]) .theme .soleil{display:none}}
   @media (max-width:760px){.barre{height:68px;gap:10px}.barre .logo{width:104px}nav{gap:12px;font-size:12px;white-space:nowrap}.theme{width:32px;height:32px}}
+  @media (max-width:480px){nav a[href="#methode"]{display:none}}
 
   /* Boutons (rectangles aux angles doux, comme l'aperçu) */
   .btn{display:inline-flex;align-items:center;gap:24px;padding:18px 26px;border-radius:var(--rayon);border:1px solid var(--accent);color:var(--encre);font:500 14px Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s,transform .15s;background:transparent}
@@ -159,6 +160,14 @@
   .hero::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--filet);pointer-events:none}
   :root[data-theme="dark"] .hero::before{background:linear-gradient(90deg,rgba(27,25,23,.72) 0%,rgba(27,25,23,.62) 45%,rgba(27,25,23,.35) 100%)}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero::before{background:linear-gradient(90deg,rgba(27,25,23,.72) 0%,rgba(27,25,23,.62) 45%,rgba(27,25,23,.35) 100%)}}
+  /* Jeu de lumière : vidéo calée au pixel sur la photo de fond (elle en reprend les colonnes 243 à 2600, soit 158 px
+     plus à droite à l'échelle 0,65). Elle apparaît en fondu sur la photo, qui reste l'image de repli. */
+  .hero-lumiere{position:absolute;top:0;left:calc(min(50vw - 845px, 100vw - 1495px) + 158px);height:100%;aspect-ratio:2357/1000;object-fit:cover;pointer-events:none;opacity:0;transition:opacity 1.4s ease;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 87.3%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 87.3%,transparent 100%)}
+  .hero-lumiere.joue{opacity:1}
+  .hero::before,.hero::after{z-index:1}
+  @media (min-width:861px){.hero{overflow:hidden}}
+  @media (max-width:860px){.hero-lumiere{display:none}}
   .sculpture{display:none}
   .herowrap{max-width:var(--max);margin:auto;width:100%;padding:40px 20px 70px;display:grid;grid-template-columns:57% 43%;align-items:center;position:relative;z-index:1}
   .hero h1{margin:0 0 28px;max-width:785px}
@@ -225,6 +234,38 @@
   @media (max-width:860px){.liste-engagements{grid-template-columns:1fr}.liste-engagements li{border-right:0;margin-right:0;padding:16px 0;border-bottom:1px solid var(--filet)}.liste-engagements li:last-child{border-bottom:0}}
 
   /* Étapes */
+  /* Références : une fiche par réalisation, capture à gauche puis à droite en alternance */
+  #references{border-top:1px solid var(--filet)}
+  .refs{display:grid;gap:72px}
+  .ref{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
+  .ref:nth-child(even) .ref-visuel{order:2}
+  .ref-visuel{position:relative;display:block;padding:0 9% 6% 0}
+  .ref-visuel img{display:block;width:100%;height:auto}
+  .ref-visuel .ecran{display:block;border:1px solid var(--filet);border-radius:10px;overflow:hidden;background:var(--surface);box-shadow:0 22px 44px -26px rgba(32,33,37,.5)}
+  .ref-visuel .ecran::before{content:"";display:block;height:24px;border-bottom:1px solid var(--filet);background:radial-gradient(circle 4px at 16px 12px,var(--filet) 97%,transparent),radial-gradient(circle 4px at 30px 12px,var(--filet) 97%,transparent),radial-gradient(circle 4px at 44px 12px,var(--filet) 97%,transparent)}
+  .ref-visuel .tel{position:absolute;right:0;bottom:0;width:22%;border:5px solid #202125;border-radius:16px;overflow:hidden;background:#202125;box-shadow:0 20px 36px -18px rgba(32,33,37,.65)}
+  /* Variante application mobile : trois écrans de téléphone côte à côte, le personnage posé devant. */
+  .ref-visuel.mobiles{display:flex;gap:4.5%;align-items:flex-start;padding:0 7% 7% 0}
+  .ref-visuel .mob{flex:1;min-width:0;border:5px solid #202125;border-radius:20px;overflow:hidden;background:#202125;box-shadow:0 20px 36px -18px rgba(32,33,37,.55)}
+  .ref-visuel .mob:nth-child(odd){margin-top:7%}
+  .ref-visuel .perso{position:absolute;right:-1%;bottom:0;width:36%;filter:drop-shadow(0 14px 14px rgba(32,33,37,.28))}
+  .ref .secteur{display:block;font:500 13px/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .ref h3{font-size:1.7rem;margin-bottom:12px}
+  .ref-texte{max-width:540px}
+  .ref-texte>:last-child{margin-bottom:0}
+  .ref p{font-size:16px;line-height:1.7;color:var(--graphite);margin-bottom:22px}
+  /* Le libellé reste au-dessus, aligné à gauche. Dessous, le logo du client occupe une colonne à gauche du titre ET du texte,
+     et sa pastille prend exactement la hauteur de ce bloc. Pastille blanche : lisible en clair comme en sombre. */
+  .ref-entete{display:grid;grid-template-columns:clamp(104px,26%,148px) 1fr;column-gap:24px;margin-bottom:20px}
+  .ref-entete .secteur{grid-column:1/-1}
+  .ref-entete .ref-logo{grid-column:1;grid-row:2/4;align-self:stretch;display:flex;align-items:center;justify-content:center;padding:10px;background:#fff;border:1px solid var(--filet);border-radius:12px}
+  .ref-entete h3,.ref-entete p{grid-column:2}
+  .ref-entete p{margin-bottom:0}
+  .ref-logo img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
+  @media (max-width:480px){.ref-entete{grid-template-columns:84px 1fr;column-gap:14px}.ref-entete .ref-logo{align-self:start;padding:6px}}
+  .ref .lien{font:500 14px Inter,sans-serif}
+  @media (max-width:860px){.refs{gap:56px}.ref{grid-template-columns:1fr;gap:30px}.ref:nth-child(even) .ref-visuel{order:0}}
+
   .etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:e}
   .etape{position:relative;padding:8px 36px 8px 0;margin-right:36px;border-right:1px solid var(--filet)}
   .etape:last-child{border-right:0;margin-right:0}
@@ -276,6 +317,7 @@
     <a href="#haut" class="logo" aria-label="Roymata Soft, accueil"></a>
     <nav aria-label="Sections">
       <a href="#methode">Méthode</a>
+      <a href="#references">Références</a>
       <a href="#a-propos">À propos</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -290,6 +332,7 @@
 
 <!-- ===================== ACCUEIL ===================== -->
 <section class="hero">
+  <video class="hero-lumiere" data-src="assets/video/hero-lumiere.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="herowrap">
     <div class="copy">
       <div class="eyebrow">Audit · Accompagnement de transition · Logiciel sur mesure</div>
@@ -416,6 +459,59 @@
   </div>
 </section>
 
+<!-- ===================== RÉFÉRENCES ===================== -->
+<section id="references">
+  <div class="wrap">
+    <div class="sectionhead reveal">
+      <h2>Références</h2>
+      <p>Des réalisations en ligne, que vous pouvez consulter. Chaque fiche décrit ce qui a été réalisé.</p>
+    </div>
+    <div class="refs reveal">
+      <article class="ref">
+        <a class="ref-visuel" href="https://www.hpvahotels.com/" target="_blank" rel="noopener" aria-label="Voir le site de HPVA Hotels (nouvel onglet)">
+          <span class="ecran"><img src="assets/img/ref-hpva-ordinateur.webp" width="1200" height="750" alt="Page d'accueil du site HPVA Hotels sur un écran d'ordinateur" loading="lazy" decoding="async"></span>
+          <span class="tel"><img src="assets/img/ref-hpva-telephone.webp" width="520" height="1040" alt="La même page sur un téléphone" loading="lazy" decoding="async"></span>
+        </a>
+        <div class="ref-texte">
+          <span class="secteur">Hôtellerie · Refonte de site</span>
+          <h3>HPVA Hotels</h3>
+          <p>Groupe d'investissement, de développement et de gestion hôtelière. Refonte complète de son site institutionnel, de la maquette à la mise en ligne, en conservant le logo, les couleurs et les contenus du groupe.</p>
+          <a class="lien" href="https://www.hpvahotels.com/" target="_blank" rel="noopener">Voir hpvahotels.com ↗</a>
+        </div>
+      </article>
+      <article class="ref">
+        <div class="ref-visuel">
+          <span class="ecran"><img src="assets/img/ref-sableurs-ordinateur.webp" width="1200" height="750" alt="Page d'accueil du site de La Compagnie des Sableurs sur un écran d'ordinateur" loading="lazy" decoding="async"></span>
+          <span class="tel"><img src="assets/img/ref-sableurs-telephone.webp" width="520" height="1040" alt="La même page sur un téléphone" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="ref-texte">
+          <div class="ref-entete">
+            <span class="secteur">Artisanat industriel · Logo et création de site</span>
+            <span class="ref-logo"><img src="assets/img/ref-sableurs-logo.webp" width="214" height="200" alt="Logo de La Compagnie des Sableurs" loading="lazy" decoding="async"></span>
+            <h3>La Compagnie des Sableurs</h3>
+            <p>Atelier de traitement de surface par impact, à Argenteuil : sablage, aérogommage, grenaillage, rénovation de radiateurs en fonte. Nous avons dessiné son logo et créé son site.</p>
+          </div>
+        </div>
+      </article>
+      <article class="ref">
+        <a class="ref-visuel mobiles" href="https://klipstone.com/" target="_blank" rel="noopener" aria-label="Voir le site de Klipstone (nouvel onglet)">
+          <span class="mob"><img src="assets/img/ref-klipstone-importer.webp" width="390" height="844" alt="Klipstone, écran Importer : coller le lien d'une vidéo ou prendre une photo" loading="lazy" decoding="async"></span>
+          <span class="mob"><img src="assets/img/ref-klipstone-bibliotheque.webp" width="390" height="844" alt="Klipstone, écran Ma bibliothèque : lieux, recettes, tests et astuces extraits des vidéos" loading="lazy" decoding="async"></span>
+          <span class="mob"><img src="assets/img/ref-klipstone-collections.webp" width="390" height="844" alt="Klipstone, écran Collections" loading="lazy" decoding="async"></span>
+          <img class="perso" src="assets/img/ref-klipstone-personnage.webp" width="460" height="469" alt="Le personnage de Klipstone, une pierre bleu nuit qui brandit trois fiches" loading="lazy" decoding="async">
+        </a>
+        <div class="ref-texte">
+          <span class="secteur">Application mobile</span>
+          <h3>Klipstone</h3>
+          <p>Notre propre application, pour iPhone et Android. On lui partage une vidéo ou une photo : elle en extrait les adresses, les recettes, les tests et les astuces, puis les range dans une bibliothèque où tout se retrouve.</p>
+          <a class="lien" href="https://klipstone.com/" target="_blank" rel="noopener">Voir klipstone.com ↗</a>
+        </div>
+      </article>
+      <!-- Référence suivante : dupliquer un article .ref. Les captures alternent d'elles-mêmes, à gauche puis à droite. -->
+    </div>
+  </div>
+</section>
+
 <!-- ===================== À PROPOS ===================== -->
 <section id="a-propos" class="alt">
   <div class="wrap">
@@ -532,6 +628,20 @@
     els.forEach(function(e){io.observe(e)});
   })();
   (function(){var h=document.getElementById('entete');function m(){h.classList.toggle('defile',scrollY>8)}addEventListener('scroll',m,{passive:true});m();})();
+  // Jeu de lumière de l'accueil : chargé après la page, sur grand écran seulement, jamais si le visiteur
+  // a demandé moins d'animations ou une économie de données. En pause quand l'accueil sort de l'écran.
+  (function(){
+    var v=document.querySelector('.hero-lumiere');
+    if(!v||!matchMedia('(min-width:861px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    if(navigator.connection&&navigator.connection.saveData)return;
+    function jouer(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    function lancer(){
+      v.addEventListener('playing',function(){v.classList.add('joue')},{once:true});
+      v.src=v.getAttribute('data-src');jouer();
+      if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting)jouer();else v.pause();}).observe(v);
+    }
+    if(document.readyState==='complete')lancer();else addEventListener('load',lancer);
+  })();
 </script>
 </body>
 </html>
